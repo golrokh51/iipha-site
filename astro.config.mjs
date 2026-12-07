@@ -2,13 +2,11 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://golrokh51.github.io',
-  base: '/iipha-site',
+  site: 'https://iipha.org',
   integrations: [
     sitemap({
       // The root route only chooses a language and is intentionally noindex.
-      filter: (page) =>
-        new URL(page).pathname.replace(/\/$/, '') !== '/iipha-site',
+      filter: (page) => new URL(page).pathname !== '/',
       i18n: {
         defaultLocale: 'en',
         locales: {
